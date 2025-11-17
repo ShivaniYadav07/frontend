@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Management System - Full Stack Application
+
+A modern **Full-Stack Task Management System** built with **Next.js**, **Express.js**, **Prisma**, and **PostgreSQL**. This project supports user authentication, task CRUD operations, and is fully deployed on the cloud (Frontend on **Vercel**, Backend on **Render**).  
+
+---
+
+## Features
+
+- **User Authentication**: Register, login, and manage sessions securely using JWT tokens.  
+- **Task Management**: Create, read, update, and delete tasks. Track task status (`pending`, `done`).  
+- **Responsive Frontend**: Built with **Next.js** and modern UI design.  
+- **REST API Backend**: Powered by **Express.js** with **Prisma ORM** connecting to **PostgreSQL**.  
+- **Cloud Deployment**: Frontend on Vercel, Backend on Render, PostgreSQL hosted on Render.  
+- **Secure & Scalable**: Environment variables for secrets, CORS enabled, proper error handling.  
+
+---
+
+## Tech Stack
+
+| Frontend         | Backend         | Database        | ORM       |
+|-----------------|----------------|----------------|-----------|
+| Next.js          | Express.js      | PostgreSQL     | Prisma    |
+| Axios            | JWT & Cookies   | Hosted on Render | Prisma Client |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Clone the Repository
 
 ```bash
+git clone <your-repo-url>
+cd <your-project-folder>
+
+Frontend
+cd frontend
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000
+ in your browser to see the frontend.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+ Backend
+cd backend
+npm install
+npm run build
+npm run start
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+Backend runs on port 4000 by default. Make sure .env is configured correctly for your database connection.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Frontend: Vercel
 
-## Deploy on Vercel
+Backend: Render
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Database: PostgreSQL hosted on Render
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ensure DATABASE_URL in .env points to the deployed PostgreSQL database for production.
+
+API Endpoints
+Users
+Method	Endpoint	Description
+POST	/api/users/register	Register a new user
+POST	/api/users/login	Login user
+GET	/api/users/me	Get current user info
+Tasks
+Method	Endpoint	Description
+GET	/api/tasks	Get all tasks for user
+POST	/api/tasks	Create a new task
+PUT	/api/tasks/:id	Update a task
+DELETE	/api/tasks/:id	Delete a task
+Learn More
+
+Next.js Documentation
+
+Prisma Documentation
+
+Render Documentation
+
+Author
+
+Shivani Yadav
+Full-Stack Developer | MERN & Next.js Enthusiast
+
+✨ This project is fully tested and ready for production use!
